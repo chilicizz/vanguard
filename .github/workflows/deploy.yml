@@ -14,6 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Smoke test image DNS
+        run: |
+          if ! command -v dig >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install --no-install-recommends --yes dnsutils
+          fi
+          bash .github/scripts/smoke-test-image.sh
+
       - uses: superfly/flyctl-actions/setup-flyctl@master
 
       - name: Ensure persistent volume is unambiguous

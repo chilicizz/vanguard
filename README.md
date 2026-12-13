@@ -48,6 +48,8 @@ This only addresses the custom hostname's certificate. The current Fly TLS handl
 
 Pushing to `main` runs `.github/workflows/deploy.yml`. The workflow creates `pihole_data` in region `sin` only when no matching volume exists; it refuses to deploy if multiple matching volumes make the persistent state ambiguous. It then runs `flyctl deploy --remote-only --config fly.toml`. GitHub Actions needs the `FLY_API_TOKEN` secret.
 
+Before deploying, CI builds the Docker image locally, starts it, and checks for an `example.com` A record over both UDP and TCP.
+
 The configured Fly app is `vanguard` in `sin`. The public DNS name should resolve to the Fly app; check the current A/AAAA or CNAME records rather than assuming Fly addresses are fixed.
 
 ## Network constraints
