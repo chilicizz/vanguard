@@ -1,13 +1,15 @@
+FROM tailscale/tailscale:stable AS tailscale-bin
+
 FROM pihole/pihole:latest
 
 # Install Unbound and Tailscale
 RUN apk add --no-cache \
     bash \
     unbound \
-    curl \
     ca-certificates
 
-RUN curl -fsSL https://tailscale.com/install.sh | sh
+COPY --from=tailscale-bin /usr/local/bin/tailscale /usr/local/bin/tailscale
+COPY --from=tailscale-bin /usr/local/bin/tailscaled /usr/local/bin/tailscaled
 
 # Low-memory Unbound configuration (~15 MB RAM footprint)
 RUN mkdir -p /etc/unbound/unbound.conf.d && \
