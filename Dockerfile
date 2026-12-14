@@ -4,8 +4,10 @@ FROM pihole/pihole:latest
 RUN apk add --no-cache \
     bash \
     unbound \
-    tailscale \
+    curl \
     ca-certificates
+
+RUN curl -fsSL https://tailscale.com/install.sh | sh
 
 # Low-memory Unbound configuration (~15 MB RAM footprint)
 RUN mkdir -p /etc/unbound/unbound.conf.d && \
